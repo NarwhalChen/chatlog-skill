@@ -18,17 +18,17 @@ Requires Go installed.
 go install github.com/sjzar/chatlog@latest
 ```
 
-Binary will be at `~/go/bin/chatlog`. If the original repo is unavailable, use the fork: [TheMagicalForest/sjzar-chatlog](https://github.com/TheMagicalForest/sjzar-chatlog).
+Binary will be at `~/go/bin/chatlog`. Use the fork: [TheMagicalForest/sjzar-chatlog](https://github.com/TheMagicalForest/sjzar-chatlog).
 
 ### 2. WeChat version compatibility
 
-chatlog only works with WeChat for Mac **3.8.9 and below**. Newer versions (4.0+) changed the encryption method and break all existing decryption tools.
+chatlog only works with WeChat for Mac **3.x and below**. Newer versions (4.0+) changed the encryption method and break all existing decryption tools.
 
 If you're on a newer version, you need to downgrade:
 
 1. **Quit WeChat** completely.
 
-2. **Download 3.8.9** from [wechat-versions](https://github.com/zsbai/wechat-versions).
+2. **Download 3.x** from [wechat-versions](https://github.com/zsbai/wechat-versions).
 
 3. **Install over the existing version** — just drag the .app to /Applications and replace.
 
