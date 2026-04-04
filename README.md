@@ -56,33 +56,20 @@ If you're on a newer version, you need to downgrade:
    
    If some tools partially work on your current version, decrypt and export whatever you can first, then downgrade for ongoing use.
 
-### 3. Get your data key
+5. **Prevent auto-updates.** WeChat will try to update itself. Block it:
+   ```bash
+   # Block WeChat update domain (add to /etc/hosts)
+   sudo sh -c 'echo "127.0.0.1 dldir1.qq.com" >> /etc/hosts'
+   ```
+   Or use Little Snitch / Lulu to block WeChat's update requests.
 
-WeChat encrypts its local database. Extract the decryption key from the running WeChat process:
+- Related issue tracking encryption changes: https://github.com/JaveleyQAQ/WeChatOpenDevTools-Python/issues/157
 
-```bash
-~/go/bin/chatlog key
-```
+### 3. Run first-time setup
 
-This opens a TUI that reads the key from WeChat's memory. **WeChat must be running** when you do this. You'll get a hex string like:
+The skill handles data key extraction and data directory detection automatically. Just run `/chatlog` in Claude Code with WeChat 3.8.9 running — it will guide you through the rest.
 
-```
-Data Key: [dd8e082b826e452d...]
-```
-
-Save this — you'll need it for configuration.
-
-> **Note:** The key changes if you log out and back in, or if WeChat re-creates its database. Re-run `chatlog key` if decryption stops working.
-
-### 4. Locate your WeChat data directory
-
-On macOS, WeChat stores data at:
-
-```
-~/Library/Containers/com.tencent.xinWeChat/Data/Library/Application Support/com.tencent.xinWeChat/<version>/<account-hash>/
-```
-
-The setup script auto-detects this. If it can't find it, check that WeChat has been opened at least once.
+> **Note:** The data key changes if you log out and back in, or if WeChat re-creates its database. The skill will prompt you to re-run `chatlog key` if decryption stops working.
 
 ## First-time setup
 

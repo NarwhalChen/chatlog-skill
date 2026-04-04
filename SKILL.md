@@ -17,7 +17,14 @@ bash ~/.claude/skills/chatlog/scripts/setup.sh --check-only
 ```
 
 - **CONFIGURED** — proceed to "Start the server" below.
-- **NEEDS_SETUP** — guide the user through installation. Run `bash ~/.claude/skills/chatlog/scripts/setup.sh` for auto-detection, then ask the user to run `! <chatlog-bin> key` to get their data key (this requires GUI interaction). Once you have all values, write the config:
+- **NEEDS_SETUP** — run the full setup flow:
+
+  1. Run `bash ~/.claude/skills/chatlog/scripts/setup.sh` to auto-detect binary and data directory.
+  2. Extract the data key. This requires GUI interaction — tell the user:
+     > Make sure WeChat 3.8.9 is running, then type: `! <chatlog-bin> key`
+     
+     The TUI reads the decryption key from WeChat's memory. The user will see a hex string like `dd8e082b...`. If the key is empty, WeChat isn't running or the version is too new.
+  3. Once you have binary path, data dir, and data key, write the config:
 
 ```bash
 mkdir -p ~/.chatlog
