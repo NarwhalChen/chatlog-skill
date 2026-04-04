@@ -1,6 +1,6 @@
 # chatlog-skill
 
-Claude Code skill for querying and summarizing WeChat chat history via the local [chatlog](https://github.com/sjzar/chatlog) API.
+Claude Code skill for querying and summarizing WeChat chat history via the local [chatlog](https://github.com/TheMagicalForest/sjzar-chatlog) API.
 
 ## Install
 
