@@ -56,15 +56,6 @@ If you're on a newer version, you need to downgrade:
    
    If some tools partially work on your current version, decrypt and export whatever you can first, then downgrade for ongoing use.
 
-5. **Prevent auto-updates.** WeChat will try to update itself. Block it:
-   ```bash
-   # Block WeChat update domain (add to /etc/hosts)
-   sudo sh -c 'echo "127.0.0.1 dldir1.qq.com" >> /etc/hosts'
-   ```
-   Or use Little Snitch / Lulu to block WeChat's update requests.
-
-- Related issue tracking encryption changes: https://github.com/JaveleyQAQ/WeChatOpenDevTools-Python/issues/157
-
 ### 3. Get your data key
 
 WeChat encrypts its local database. Extract the decryption key from the running WeChat process:
