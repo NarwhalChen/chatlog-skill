@@ -91,8 +91,11 @@ Run `/chatlog` in Claude Code. The skill will:
 
 ### Modes
 
-- **群聊总结** (default) — topic-based summary with participants, timestamps, heat ratings
-- **技术讨论分析** — structured Q&A extraction for technical discussions
+- **群聊总结** (default) — topic digest with stats header, per-topic conclusions, highlights, and action items. Auto-selected for group chats.
+- **技术讨论分析** — structured Q&A extraction for technical discussions. Auto-selected when content is primarily code/links/Q&A threads.
+- **私聊总结** — narrative prose summary for 1-on-1 conversations. Auto-selected for private chats.
+
+The skill auto-detects the right mode based on context. You can also request one explicitly: "技术分析" or "私聊总结".
 
 ## How it works
 
