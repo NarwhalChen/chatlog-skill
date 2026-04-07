@@ -88,6 +88,14 @@ for d in YYYY-MM-{DD,DD,DD}; do
 done
 ```
 
+If the user says "this week" or "recent days" without specifying, check the last 7 days and summarize only days with >10 lines. Skip days with 0-10 lines (noise only).
+
+For very long fetches (>2000 lines total), save to `/tmp/chatlog-<group>-<date>.txt` and read in chunks rather than holding everything in context at once.
+
+### Multi-day aggregation
+
+When summarizing multiple days together, produce **one unified summary** — not one summary per day. Merge topics that span days, and note the date when it matters (e.g., "话题延续自周三"). Exception: if the user explicitly asks for a per-day breakdown, do one summary block per day with a `📅 YYYY-MM-DD` header.
+
 ## Analysis Modes
 
 Pick the mode based on what the user asks. If unclear, auto-detect: tech Q&A threads with code/links → Mode 2; private 1-on-1 chat → Mode 3; otherwise → Mode 1.
@@ -127,6 +135,11 @@ The goal is to distill hundreds of fragmented chat messages into a scannable dig
 - 结论 only appears when a topic reached a real decision or explicit answer — don't force it
 - 金句 should be genuinely interesting or funny, not just any sentence — if nothing stands out, omit the block entirely
 - 共识/待办 only appears when someone explicitly committed to something, or a clear group decision was made
+
+**Edge cases:**
+- **<20 messages** (very sparse): skip the topic structure; write 2-3 sentences of free prose under 整体评价, then stop. Don't inflate thin content with empty template slots.
+- **Single topic all day**: use 1️⃣ only, no need to hunt for 5 topics. Accuracy over completeness.
+- **Mostly stickers/images**: note it in 整体评价 ("以表情包为主，文字内容较少") and summarize only the text threads.
 
 ### Mode 2: 技术讨论分析
 
