@@ -1,6 +1,6 @@
 ---
 name: chatlog
-description: "Query and summarize WeChat chat history from the local chatlog API. Use this skill whenever the user mentions WeChat messages, group chat summaries, chat history, 微信聊天记录, 群聊总结, 聊天总结, 蒸馏群聊, chatlog, or wants to look up what was discussed in a WeChat group or private conversation. Also trigger when the user names a specific WeChat group or contact and wants to know what they talked about, even if they don't say 'WeChat' explicitly."
+description: "Query and summarize WeChat chat history from the local chatlog API. Use this skill whenever the user mentions WeChat messages, group chat summaries, chat history, 微信聊天记录, 群聊总结, 聊天总结, 蒸馏群聊, 私聊总结, 私信记录, chatlog, or wants to look up what was discussed in a WeChat group or private conversation. Also trigger when the user names a specific WeChat group or contact and wants to know what they talked about, even if they don't say 'WeChat' explicitly."
 user-invocable: true
 ---
 
